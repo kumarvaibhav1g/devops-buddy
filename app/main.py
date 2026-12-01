@@ -75,7 +75,7 @@ def ask_ai(prompt):
         "Content-Type": "application/json"
     }
     payload = {
-        "model": "mistralai/mistral-7b-instruct",
+        "model": "openrouter/free",
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.7
     }
