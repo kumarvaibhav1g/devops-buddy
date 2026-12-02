@@ -100,7 +100,9 @@
       padding: 15px;
       border-radius: 12px;
       margin-top: 10px;
-      white-space: pre-wrap;
+      white-space: normal;
+      max-height: 360px;
+      overflow-y: auto;
     }
 
     .dark-mode .bot-response {
@@ -179,7 +181,7 @@
       <input type="text" class="form-control" id="artifactPrompt" placeholder="e.g., Dockerfile for Flask app" required>
       <button class="btn btn-success" type="submit">Generate</button>
     </form>
-    <pre id="artifactResult"></pre>
+    <div id="artifactResult" class="bot-response"></div>
   </div>
 </div>
 
@@ -187,6 +189,8 @@
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
   AOS.init();
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </script>
 
 <script>
@@ -204,7 +208,7 @@
     });
 
     const data = await res.json();
-    document.getElementById("chat").innerText = data.response;
+    document.getElementById("chat").innerHTML = DOMPurify.sanitize(marked.parse(data.response));
   });
 
   // Log Upload
@@ -214,7 +218,7 @@
     const res = await fetch("/upload", { method: "POST", body: formData });
     const data = await res.json();
 
-    document.getElementById("logResult").innerText = data.response || data.error;
+    document.getElementById("logResult").innerHTML = DOMPurify.sanitize(marked.parse(data.response || data.error));
   });
 
   // Artifact Generator
@@ -230,7 +234,7 @@
     });
 
     const data = await res.json();
-    document.getElementById("artifactResult").innerText = data.response;
+    document.getElementById("artifactResult").innerHTML = DOMPurify.sanitize(marked.parse(data.response));
   });
 </script>
 
