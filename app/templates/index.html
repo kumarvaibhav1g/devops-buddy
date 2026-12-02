@@ -187,13 +187,27 @@
 
 <!-- Scripts -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init();
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-</script>
 
 <script>
+  // Start animations; if the library didn't load, show the cards anyway
+  if (window.AOS) {
+    AOS.init();
+  } else {
+    document.querySelectorAll("[data-aos]").forEach(el => el.removeAttribute("data-aos"));
+  }
+
+  // Show a reply as formatted text (falls back to plain text)
+  function show(id, text) {
+    const el = document.getElementById(id);
+    if (window.marked && window.DOMPurify) {
+      el.innerHTML = DOMPurify.sanitize(marked.parse(text));
+    } else {
+      el.innerText = text;
+    }
+  }
+
   // Chat
   document.getElementById("chatForm").addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -206,9 +220,8 @@
       body: new URLSearchParams({ question, commandType }),
       headers: { "Content-Type": "application/x-www-form-urlencoded" }
     });
-
     const data = await res.json();
-    document.getElementById("chat").innerHTML = DOMPurify.sanitize(marked.parse(data.response));
+    show("chat", data.response);
   });
 
   // Log Upload
@@ -217,8 +230,7 @@
     const formData = new FormData(this);
     const res = await fetch("/upload", { method: "POST", body: formData });
     const data = await res.json();
-
-    document.getElementById("logResult").innerHTML = DOMPurify.sanitize(marked.parse(data.response || data.error));
+    show("logResult", data.response || data.error);
   });
 
   // Artifact Generator
@@ -232,9 +244,8 @@
       body: new URLSearchParams({ prompt }),
       headers: { "Content-Type": "application/x-www-form-urlencoded" }
     });
-
     const data = await res.json();
-    document.getElementById("artifactResult").innerHTML = DOMPurify.sanitize(marked.parse(data.response));
+    show("artifactResult", data.response);
   });
 </script>
 
