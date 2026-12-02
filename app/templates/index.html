@@ -213,7 +213,7 @@
     e.preventDefault();
     const question = document.getElementById("question").value;
     const commandType = document.getElementById("commandType").value;
-    document.getElementById("question").value = "";
+    
 
     const res = await fetch("/ask", {
       method: "POST",
@@ -237,7 +237,7 @@
   document.getElementById("artifactForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     const prompt = document.getElementById("artifactPrompt").value;
-    document.getElementById("artifactPrompt").value = "";
+    
 
     const res = await fetch("/generate", {
       method: "POST",
