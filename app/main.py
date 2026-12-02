@@ -31,7 +31,6 @@ def ask():
     query = request.form["question"]
     command_type = request.form.get("commandType", "")
 
-    # Build the prompt based on command type
     if command_type:
         prompt = (
             f"Suggest a {command_type} command to do the following task: '{query}'. "
@@ -41,7 +40,6 @@ def ask():
     else:
         prompt = f"{query}\n\nKeep the answer short and practical. No tables or long sections."
 
-    # Get response from LLM
     response = ask_ai(prompt)
     return jsonify({"response": response})
 
@@ -68,14 +66,13 @@ def upload_file():
 @app.route("/generate", methods=["POST"])
 def generate_artifact():
     prompt = request.form["prompt"]
-        full_prompt = (
+    full_prompt = (
         "You're a DevOps assistant. Write the requested configuration or code with best practices. "
         "Return only the code in a code block, with brief comments inside it.\n\n"
         f"{prompt}"
     )
     response = ask_ai(full_prompt)
     return jsonify({"response": response})
-
 
 def ask_ai(prompt):
     headers = {
